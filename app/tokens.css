@@ -1,0 +1,82 @@
+/*
+ * The colours of this app's look: a white room, black type, one ultramarine
+ * for what a person can press. The five chart colours are the prints' inks.
+ * The app is light; `.dark` is the same look for the dark, and nothing turns
+ * it on.
+ */
+
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #0c0c0e;
+  --card: #ffffff;
+  --card-foreground: #0c0c0e;
+  --popover: #ffffff;
+  --popover-foreground: #0c0c0e;
+  --primary: #1f2ad4;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f1ef;
+  --secondary-foreground: #0c0c0e;
+  --muted: #f6f6f4;
+  --muted-foreground: #5a5a5f;
+  --accent: #ebecfb;
+  --accent-foreground: #0c0c0e;
+  --destructive: #b3261e;
+  --destructive-foreground: #ffffff;
+  --border: #dcdcd9;
+  --input: #8b8b8f;
+  --ring: #1f2ad4;
+  --chart-1: #d63f27;
+  --chart-2: #c08410;
+  --chart-3: #17776a;
+  --chart-4: #3b7fbd;
+  --chart-5: #1a1e38;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0c0c0e;
+  --sidebar-primary: #1f2ad4;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f1f1ef;
+  --sidebar-accent-foreground: #0c0c0e;
+  --sidebar-border: #dcdcd9;
+  --sidebar-ring: #1f2ad4;
+  --radius: 2px;
+  --shadow: 0 1px 2px rgba(12, 12, 14, 0.12), 0 14px 28px -14px rgba(12, 12, 14, 0.32);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #101012;
+  --foreground: #f5f5f2;
+  --card: #17171a;
+  --card-foreground: #f5f5f2;
+  --popover: #1c1c20;
+  --popover-foreground: #f5f5f2;
+  --primary: #a3abff;
+  --primary-foreground: #0c0c0e;
+  --secondary: #26262a;
+  --secondary-foreground: #f5f5f2;
+  --muted: #1e1e22;
+  --muted-foreground: #b1b1b6;
+  --accent: #2a2c4a;
+  --accent-foreground: #f5f5f2;
+  --destructive: #ff8a7d;
+  --destructive-foreground: #0c0c0e;
+  --border: #37373c;
+  --input: #77777d;
+  --ring: #a3abff;
+  --chart-1: #ea5a40;
+  --chart-2: #dda233;
+  --chart-3: #2f9d8b;
+  --chart-4: #5fa3da;
+  --chart-5: #f2ead9;
+  --sidebar: #101012;
+  --sidebar-foreground: #f5f5f2;
+  --sidebar-primary: #a3abff;
+  --sidebar-primary-foreground: #0c0c0e;
+  --sidebar-accent: #26262a;
+  --sidebar-accent-foreground: #f5f5f2;
+  --sidebar-border: #37373c;
+  --sidebar-ring: #a3abff;
+  --radius: 2px;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 14px 28px -14px rgba(0, 0, 0, 0.8);
+}

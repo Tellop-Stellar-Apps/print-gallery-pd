@@ -1,0 +1,700 @@
+/*
+ * The look of Print Gallery: a white room with framed prints. The prints bring
+ * the colour; one ultramarine is kept for what a person can press.
+ */
+
+/* The inks. A tint is the same ink printed lightly on the paper. */
+
+.pg-picture {
+  --pg-paper: color-mix(in srgb, var(--chart-2) 9%, var(--card));
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--pg-paper);
+}
+
+.pg-picture [data-line] {
+  fill: none;
+}
+
+.pg-picture [data-fill="paper"] {
+  fill: var(--pg-paper);
+}
+
+.pg-picture [data-line="paper"] {
+  stroke: var(--pg-paper);
+}
+
+.pg-picture [data-fill="ink1"] {
+  fill: var(--chart-1);
+}
+
+.pg-picture [data-line="ink1"] {
+  stroke: var(--chart-1);
+}
+
+.pg-picture [data-fill="ink2"] {
+  fill: var(--chart-2);
+}
+
+.pg-picture [data-line="ink2"] {
+  stroke: var(--chart-2);
+}
+
+.pg-picture [data-fill="ink3"] {
+  fill: var(--chart-3);
+}
+
+.pg-picture [data-line="ink3"] {
+  stroke: var(--chart-3);
+}
+
+.pg-picture [data-fill="ink4"] {
+  fill: var(--chart-4);
+}
+
+.pg-picture [data-line="ink4"] {
+  stroke: var(--chart-4);
+}
+
+.pg-picture [data-fill="ink5"] {
+  fill: var(--chart-5);
+}
+
+.pg-picture [data-line="ink5"] {
+  stroke: var(--chart-5);
+}
+
+.pg-picture [data-fill="tint1"] {
+  fill: color-mix(in srgb, var(--chart-1) 36%, var(--pg-paper));
+}
+
+.pg-picture [data-line="tint1"] {
+  stroke: color-mix(in srgb, var(--chart-1) 36%, var(--pg-paper));
+}
+
+.pg-picture [data-fill="tint2"] {
+  fill: color-mix(in srgb, var(--chart-2) 36%, var(--pg-paper));
+}
+
+.pg-picture [data-line="tint2"] {
+  stroke: color-mix(in srgb, var(--chart-2) 36%, var(--pg-paper));
+}
+
+.pg-picture [data-fill="tint3"] {
+  fill: color-mix(in srgb, var(--chart-3) 36%, var(--pg-paper));
+}
+
+.pg-picture [data-line="tint3"] {
+  stroke: color-mix(in srgb, var(--chart-3) 36%, var(--pg-paper));
+}
+
+.pg-picture [data-fill="tint4"] {
+  fill: color-mix(in srgb, var(--chart-4) 36%, var(--pg-paper));
+}
+
+.pg-picture [data-line="tint4"] {
+  stroke: color-mix(in srgb, var(--chart-4) 36%, var(--pg-paper));
+}
+
+.pg-picture [data-fill="tint5"] {
+  fill: color-mix(in srgb, var(--chart-5) 36%, var(--pg-paper));
+}
+
+.pg-picture [data-line="tint5"] {
+  stroke: color-mix(in srgb, var(--chart-5) 36%, var(--pg-paper));
+}
+
+/* The room. */
+
+.pg-page {
+  max-width: 88rem;
+  margin: 0 auto;
+  padding: 1.75rem clamp(1.1rem, 4vw, 4rem) 3rem;
+}
+
+.pg-page :is(h1, h2, h3, p, dl, dd, ul, ol) {
+  margin: 0;
+}
+
+.pg-page :is(ul) {
+  padding: 0;
+  list-style: none;
+}
+
+.pg-page :is(h1, h2, h3) {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.pg-page :is(h2, h3, p, dd) {
+  overflow-wrap: anywhere;
+}
+
+.pg-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.5rem 2.5rem;
+}
+
+.pg-head h1 {
+  font-size: clamp(2.75rem, 5.4vw, 4.75rem);
+  line-height: 0.86;
+}
+
+.pg-head > p {
+  max-width: 46ch;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+
+.pg-head-facts {
+  display: grid;
+  justify-items: end;
+  gap: 0.35rem;
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+}
+
+.pg-page [data-slot="badge"] {
+  height: auto;
+  padding: 0.2rem 0.6rem;
+  border-color: var(--foreground);
+  border-radius: var(--radius);
+  color: var(--foreground);
+  font-size: 0.875rem;
+}
+
+/* A wall: its name, then the prints with room around them. */
+
+.pg-room {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.pg-room + .pg-room {
+  margin-top: 4.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.pg-room-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1.5rem;
+}
+
+.pg-room-head h2 {
+  font-size: clamp(2.125rem, 3.4vw, 3rem);
+  line-height: 0.95;
+}
+
+.pg-room-head p {
+  color: var(--muted-foreground);
+  font-size: 1.0625rem;
+}
+
+.pg-wall {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 3.25rem clamp(1.75rem, 6vw, 5.5rem);
+  align-items: start;
+}
+
+.pg-wall:empty {
+  display: none;
+}
+
+.pg-wall[data-size="small"] {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+  gap: 3rem clamp(1.5rem, 3vw, 3rem);
+}
+
+.pg-hung {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: 0.45rem;
+}
+
+.pg-hung h3 {
+  margin-top: 0.85rem;
+  font-size: 1.875rem;
+  line-height: 1;
+}
+
+.pg-hung p {
+  line-height: 1.4;
+}
+
+.pg-price {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.pg-hung > p + div {
+  margin-top: 0.4rem;
+}
+
+.pg-empty {
+  font-size: 1.1875rem;
+}
+
+.pg-room-head .pg-first {
+  color: var(--foreground);
+}
+
+/* A frame: black wood, a white mat, and the print. */
+
+.pg-frame {
+  width: 100%;
+  padding: 7%;
+  border: 0.5rem solid var(--foreground);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.pg-dots {
+  max-width: 100%;
+  height: auto;
+}
+
+.pg-dots circle {
+  fill: none;
+  stroke: var(--input);
+  stroke-width: 1;
+}
+
+.pg-dots circle[data-sold="true"] {
+  fill: var(--chart-1);
+  stroke: var(--chart-1);
+}
+
+.pg-bar {
+  display: block;
+  width: 100%;
+  height: 0.6rem;
+}
+
+.pg-bar rect {
+  fill: var(--foreground);
+}
+
+.pg-bar rect[data-part="artist"] {
+  fill: var(--chart-1);
+}
+
+/* What can be pressed. */
+
+.pg-page [data-slot="button"] {
+  min-height: 2.6rem;
+  padding-inline: 1.1rem;
+  background-clip: border-box;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.pg-wall[data-size="small"] [data-slot="button"] {
+  padding-inline: 0.8rem;
+}
+
+/* The outlined ones, which the kit draws with a paler edge. */
+.pg-page [data-slot="button"].border-border {
+  border-color: var(--input);
+}
+
+.pg-actions,
+.pg-more,
+.pg-missed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.pg-missed {
+  align-items: center;
+  margin-top: 1.5rem;
+}
+
+.pg-form {
+  display: grid;
+  gap: 0.9rem;
+  width: 100%;
+}
+
+.pg-page [data-slot="input"] {
+  height: 2.75rem;
+  border-color: var(--input);
+  border-radius: var(--radius);
+  font-size: 1.0625rem;
+}
+
+.pg-page [data-slot="field-label"] {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.pg-page [data-slot="field-error"] {
+  color: var(--destructive);
+  font-size: 1rem;
+}
+
+/* The wallet: one quiet line under the heading. */
+
+.pg-wallet {
+  margin-top: 1.5rem;
+}
+
+.pg-wallet .st-card {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 0.6rem 2rem;
+  padding: 0.85rem 0;
+  border: solid var(--border);
+  border-width: 1px 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+  --card-spacing: 0rem;
+}
+
+.pg-wallet .st-card::before {
+  content: none;
+}
+
+.pg-wallet [data-slot="card-header"] {
+  flex: 0 1 36rem;
+}
+
+.pg-wallet [data-slot="card-header"]:not(:has([data-slot="card-description"])) {
+  display: none;
+}
+
+.pg-wallet [data-slot="card-title"] {
+  display: none;
+}
+
+.pg-wallet [data-slot="card-description"] {
+  color: var(--foreground);
+  font-size: 1.0625rem;
+}
+
+.pg-wallet [data-slot="card-content"] {
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 0.6rem 1.75rem;
+}
+
+.pg-wallet .st-wallet-facts {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+}
+
+.pg-wallet .st-wallet-facts dt {
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.pg-wallet .st-wallet-facts dd {
+  margin: 0 1.25rem 0 0;
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+/* How a change ended: it stays in view at the foot of the window. */
+
+.pg-told {
+  position: sticky;
+  z-index: 10;
+  bottom: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 2rem auto 0;
+  padding: 0.9rem 1.1rem;
+  border: 2px solid var(--foreground);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.pg-told:empty {
+  display: none;
+}
+
+.pg-told .st-note {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.pg-told .st-note p {
+  font-size: 1.0625rem;
+}
+
+/* One resale worked out. */
+
+.pg-resale {
+  display: grid;
+  grid-template-columns: minmax(0, 20rem) minmax(0, 40rem);
+  align-items: center;
+  gap: 2.5rem clamp(2rem, 6vw, 6rem);
+  margin-top: 5rem;
+}
+
+.pg-resale > div:last-child {
+  display: grid;
+  justify-items: start;
+  gap: 1.1rem;
+}
+
+.pg-resale h2 {
+  font-size: clamp(2.5rem, 4.6vw, 4rem);
+  line-height: 0.92;
+}
+
+.pg-resale p {
+  max-width: 54ch;
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+
+.pg-resale .pg-bar {
+  height: 1.1rem;
+}
+
+.pg-shares {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.pg-shares > div:last-child {
+  text-align: right;
+}
+
+.pg-shares dd {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+/* The artist's table. */
+
+.pg-page .pg-open {
+  margin-top: 1.5rem;
+}
+
+.pg-page > .pg-empty {
+  margin-top: 1.5rem;
+}
+
+.pg-studio {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: start;
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+  margin-top: 1.75rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.pg-studio-print {
+  max-width: 28rem;
+}
+
+.pg-studio-side {
+  display: grid;
+  gap: 1rem;
+}
+
+.pg-studio-side h2 {
+  font-size: clamp(2.125rem, 3.4vw, 3rem);
+  line-height: 0.95;
+}
+
+.pg-designs {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.pg-page .pg-design {
+  display: grid;
+  gap: 0.3rem;
+  width: 100%;
+  height: auto;
+  padding: 0.3rem;
+  border-width: 2px;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.pg-page .pg-design[aria-pressed="true"] {
+  border-color: var(--primary);
+  font-weight: 700;
+}
+
+.pg-page .pg-design .pg-picture {
+  width: 100%;
+  height: auto;
+}
+
+.pg-form-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem;
+}
+
+/* Before publishing, and the foot of the page. */
+
+.pg-publish {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+  align-items: start;
+  gap: 2.5rem clamp(2rem, 6vw, 6rem);
+  margin-top: 5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.pg-publish h2 {
+  font-size: clamp(2.125rem, 3.4vw, 3rem);
+  line-height: 0.95;
+}
+
+.pg-publish .st-guide h3 {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+}
+
+.pg-publish .st-card [data-slot="card-title"] h2 {
+  font-size: 2rem;
+}
+
+.pg-foot {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: 4rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: 1rem;
+}
+
+@media (max-width: 60rem) {
+  .pg-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .pg-head-facts {
+    justify-items: start;
+  }
+
+  .pg-resale,
+  .pg-studio,
+  .pg-publish {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pg-designs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 40rem) {
+  .pg-page {
+    padding-top: 0.9rem;
+  }
+
+  .pg-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.6rem 1rem;
+  }
+
+  .pg-head > p {
+    grid-column: 1 / -1;
+    order: 1;
+    font-size: 1rem;
+  }
+
+  .pg-head-facts p {
+    display: none;
+  }
+
+  .pg-wallet {
+    margin-top: 0.8rem;
+  }
+
+  .pg-wallet .st-card {
+    flex-flow: column;
+    align-items: stretch;
+    padding: 0.7rem 0;
+  }
+
+  .pg-wallet [data-slot="card-header"] {
+    flex: none;
+  }
+
+  .pg-wallet [data-slot="card-description"] {
+    font-size: 1rem;
+  }
+
+  .pg-wallet .st-wallet-facts {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .pg-room {
+    gap: 0.9rem;
+    margin-top: 1.1rem;
+  }
+
+  .pg-room + .pg-room {
+    margin-top: 3rem;
+    padding-top: 1.75rem;
+  }
+
+  .pg-frame {
+    padding: 5%;
+    border-width: 0.4rem;
+  }
+
+  .pg-form-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pg-resale {
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+
+  .pg-publish {
+    margin-top: 3.5rem;
+  }
+
+  .pg-shares dd {
+    font-size: 2rem;
+  }
+
+  .pg-told {
+    bottom: 0.5rem;
+  }
+}
